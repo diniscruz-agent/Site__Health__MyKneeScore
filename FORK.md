@@ -24,6 +24,11 @@ Upstream's own files are changed only where there is no other way, by a line or 
 "Changed in the fork" comment and listed below. Upstream's pages (`site/*.html`) are never edited, so each upstream release
 merges without conflicts.
 
+## Sign-in and the account's other sites (FK-R5)
+The Google client's origin `https://diniscruz-agent.github.io` covers every GitHub Pages site of the diniscruz-agent account, not
+only this repository. Dinis chose to keep the github.io address (17 Dec 2026), so every Pages repository in that account is held
+to this fork's standard: signed commits, `bash tools/check.sh`, code review and a security scan before dev.
+
 ## How it works
 - **`site/CNAME`** holds the fork's address, `diniscruz-agent.github.io/Site__Health__MyKneeScore`. The seeded build already serves a
   `host/path` address under its base path (every root link in the HTML gets `/Site__Health__MyKneeScore/`).
