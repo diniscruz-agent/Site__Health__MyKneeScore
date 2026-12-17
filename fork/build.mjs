@@ -3,15 +3,15 @@
 // Open Graph, sitemap and llms.txt addresses name the fork while the pages in site/ stay byte for byte as upstream's,
 // and each upstream release merges without conflicts. Paths in keep_as_is (the frozen API copy) are not touched.
 // Also applies fork.json text (the fork's own wording). No fork.json: nothing to do. Added in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026); see FORK.md.
-// node .github/ci/fork-address.mjs [_site]
+// node fork/build.mjs [_site]   (fork/: everything the fork adds, in one folder; see FORK.md)
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 const dir = process.argv[2] || '_site';
-if (!existsSync('fork.json')) process.exit(0);
-const fork = JSON.parse(readFileSync('fork.json', 'utf8'));
+if (!existsSync('fork/fork.json')) process.exit(0);
+const fork = JSON.parse(readFileSync('fork/fork.json', 'utf8'));
 const from = String(fork.upstream_origin || '').replace(/\/+$/, '');
 const cname = existsSync(join(dir, 'CNAME')) ? readFileSync(join(dir, 'CNAME'), 'utf8').trim().split('\n')[0].trim() : '';
-if (!from || !cname) { console.error('fork-address: fork.json upstream_origin and site/CNAME are both needed'); process.exit(1); }
+if (!from || !cname) { console.error('fork build: fork/fork.json upstream_origin and site/CNAME are both needed'); process.exit(1); }
 const to = `https://${cname.replace(/\/+$/, '')}`;
 if (to === from) process.exit(0);
 const keep = (fork.keep_as_is || []).map((p) => p.replace(/^\/+/, ''));
@@ -33,8 +33,8 @@ let texts = 0;
 for (const t of fork.text || []) {
   const f = join(dir, t.file); const s = existsSync(f) ? readFileSync(f, 'utf8') : '';
   const n = s.split(t.find).length - 1;
-  if (n !== 1) { console.error(`fork-address: fork.json text for ${t.file} found ${n} times (needs exactly 1): ${t.find.slice(0, 80)}`); process.exit(1); }
+  if (n !== 1) { console.error(`fork build: fork.json text for ${t.file} found ${n} times (needs exactly 1): ${t.find.slice(0, 80)}`); process.exit(1); }
   writeFileSync(f, s.replace(t.find, () => t.replace)); texts++;
 }
-if (texts) console.log(`fork-address: ${texts} fork wording changes applied`);
-console.log(`fork-address: ${links} links in ${files} files now name ${to} (was ${from}); kept as is: ${keep.join(', ') || 'none'}`);
+if (texts) console.log(`fork build: ${texts} fork wording changes applied`);
+console.log(`fork build: ${links} links in ${files} files now name ${to} (was ${from}); kept as is: ${keep.join(', ') || 'none'}`);

@@ -3,7 +3,7 @@
 // Changed in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026, Dinis: "keep the same observability, since in
 // this case I will want to see my logs also on the main stats"): diniscruz-agent.github.io added to hosts, so the fork counts
 // into the same site and vault (its paths start /Site__Health__MyKneeScore/); about_url and privacy_url are absolute, and the
-// build (fork-address.mjs) points them at the fork's own privacy page.
+// build (fork/build.mjs) points them at the fork's own privacy page.
 window.SG_OBS_CONFIG = {
  "about": "sg-obs public config for mykneescore.health.sovereignweb.site (cl-1.observability@dinis, 15 December 2026). Public on purpose: each append token can only write to its lane, and the key can only encrypt. Copied from Site__Template__Observability 790227c, with enabled set to true once privacy.html said so.",
  "enabled": true,

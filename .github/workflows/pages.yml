@@ -52,8 +52,8 @@ jobs:
         env:
           SITE_VERSION: ${{ steps.version.outputs.version }}
       # Added in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026): the fork's own address in the built site (FORK.md).
-      - name: The fork's address (fork.json and site/CNAME)
-        run: node .github/ci/fork-address.mjs _site
+      - name: The fork's address and wording (fork/fork.json and site/CNAME)
+        run: node fork/build.mjs _site
       - name: Link previews (Open Graph tags and the share card)
         run: node .github/ci/share-check.mjs _site
       - name: Links, em dashes, family strip and leak scan

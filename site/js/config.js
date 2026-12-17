@@ -2,12 +2,13 @@
 // No secrets belong here: an OAuth client ID is public by design. Off config.origin, or with no clientId, the Google
 // Drive panel stays hidden and the page works exactly as the original.
 // Changed in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026): origin is the fork's own (GitHub Pages,
-// served under /Site__Health__MyKneeScore/); clientId is empty until the fork has its own Google Web client for that
-// origin (upstream's client is bound to the upstream origin). See FORK.md.
+// served under /Site__Health__MyKneeScore/). clientId is upstream's Web client "health-mykneescore", to which Dinis added
+// the origin https://diniscruz-agent.github.io (17 Dec 2026): the same Cloud project, so the fork reads the same Drive
+// data (drive.file and drive.appdata are tied to the project, not the address). See FORK.md.
 export const config = Object.freeze({
   mode: 'google',
   origin: 'https://diniscruz-agent.github.io',
-  clientId: '',
+  clientId: '374618197906-hn3p10b2k47hsb4d223l7hvuem9navgk.apps.googleusercontent.com',
   storePrefix: 'mykneescore',
   spreadsheetTitle: 'My Knee Score results',
   painTitle: 'My Knee Score (not used)',

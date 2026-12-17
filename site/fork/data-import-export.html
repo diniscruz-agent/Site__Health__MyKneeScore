@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Only in the fork diniscruz-agent/Site__Health__MyKneeScore (site/fork/: pages only the fork has; see FORK.md). -->
+<title>Importing and exporting your data: a proposal | My Knee Score</title>
+<meta name="description" content="A proposal for My Knee Score: one export file you can take anywhere, and an import that shows what it will add before it writes anything. Your data never passes through us.">
+<link rel="canonical" href="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/fork/data-import-export.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="My Knee Score">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Importing and exporting your data: a proposal | My Knee Score">
+<meta property="og:description" content="A proposal for My Knee Score: one export file you can take anywhere, and an import that shows what it will add before it writes anything. Your data never passes through us.">
+<meta property="og:url" content="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/fork/data-import-export.html">
+<meta property="og:image" content="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/assets/share/card-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Knee Score. Put a number on your knee.">
+<meta name="twitter:title" content="Importing and exporting your data: a proposal | My Knee Score">
+<meta name="twitter:description" content="A proposal for My Knee Score: one export file you can take anywhere, and an import that shows what it will add before it writes anything. Your data never passes through us.">
+<meta name="twitter:image" content="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/assets/share/card-1200x630.jpg">
+<meta name="twitter:image:alt" content="My Knee Score. Put a number on your knee.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/css/family.css" rel="stylesheet">
+<link href="/css/inline/b136581985.css" rel="stylesheet">
+<link href="/css/contrast.css" rel="stylesheet">
+<link href="/css/account.css" rel="stylesheet">
+<script src="/js/sg-obs-config.js" defer></script>
+<script src="/js/sg-obs/v1.4.1/sg-obs.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="/index.html">My<span>Knee</span>Score</a>
+    <nav aria-label="Main">
+      <ul id="mainMenu">
+        <li><a href="/index.html#how">How it works</a></li>
+        <li><a href="/female-knee-score.html">Female Knee Score</a></li>
+        <li><a href="/paediatrics.html">Paediatrics</a></li>
+        <li><a href="/track-progress.html">Track progress</a></li>
+        <li><a href="/anatomy.html">Knee anatomy</a></li>
+        <li class="nav-adv"><a href="/advanced/index.html">Advanced<span class="nav-long"> scores</span></a></li>
+        <li><a class="start-link" href="/index.html#quiz">Start the test</a></li>
+      </ul>
+    </nav>
+    <a class="account" id="account" href="/my-scores.html"><svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="account-initial" id="accountInitial" hidden></span><span class="account-text" id="accountText">My area</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<script src="/js/inline/35e501d271.js"></script>
+
+<main id="top">
+
+  <section class="a-hero">
+    <div class="wrap">
+      <p class="eyebrow">A proposal for My Knee Score</p>
+      <h1>Take your results with you, and bring them back.</h1>
+      <p class="lede">One export file you can keep, open anywhere, or load into another copy of My Knee Score, and an import that shows what it will add before it writes anything. Made and read in your browser; your data never passes through us.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Status</p>
+        <h2>For the original site's keepers to build</h2>
+      </div>
+      <ul class="note-list">
+        <li><b>Proposed</b> on 17 December 2026 by Dinis Cruz, on this personal copy of My Knee Score, for the original site (<a href="https://github.com/SovereignWebsite/Site__Health__MyKneeScore">SovereignWebsite/Site__Health__MyKneeScore</a>), so that every copy gets it through a normal release.</li>
+        <li><b>Decided:</b> built upstream, not in this copy. <b>Open:</b> the export options and the scope (recommendations below).</li>
+        <li>Nothing here is built yet. This page describes; it changes nothing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Today</p>
+        <h2>What exists, and where your data lives</h2>
+      </div>
+      <ul class="note-list">
+        <li><b>Your results</b> live in your own Google Drive, in spreadsheets encrypted in your browser: "My Knee Score results", "My Knee Score paper scores" and "My Knee Score about you". The key that opens them is kept in your Drive's hidden app data folder. See <a href="/privacy.html">Privacy</a>.</li>
+        <li><b>Google ties both</b> the hidden app data folder and the files the site made to the Google Cloud project behind the site's sign-in, not to its web address.</li>
+        <li><b>My area already has a CSV download:</b> one row per result, in clear, for reading in a spreadsheet. There is no way to load a file back.</li>
+        <li><b>The template's API</b> (frozen v0.8, inside the site) already has a careful CSV import for measurements such as weight: the file is read in the browser, every cell is only ever parsed as a date or a number, and nothing is uploaded. My Knee Score does not use it yet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Why it matters</p>
+        <h2>Three cases</h2>
+      </div>
+      <ul class="note-list">
+        <li><b>A copy that shares the original's sign-in</b> (this one does: its address was added to the original's Google client) reads the same Drive data. Nothing to move.</li>
+        <li><b>A copy with its own sign-in,</b> in another Google Cloud project, cannot see results saved through the original. Its owner needs an export from one and an import into the other.</li>
+        <li><b>Leaving altogether:</b> anyone should be able to take everything with them, in a form they can open without any copy of the site.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">The proposal</p>
+        <h2>One file out, a checked way back in</h2>
+      </div>
+      <ul class="note-list">
+        <li><b>Export: one file, versioned.</b> "my-knee-score-export.json", made in your browser from what My area has already read: a schema version, the site and version it came from, the date, and every result (its id, date, label, answers and score), every paper score and your profile. The CSV stays, for reading.</li>
+        <li><b>Two ways to export,</b> chosen each time: <i>in clear</i>, to open in any tool; or <i>sealed with a passphrase you pick</i>, safe to email or keep in a shared folder. The page says plainly what each means. Recommended: both.</li>
+        <li><b>Import with a preview.</b> You choose the file; the page reads it in your browser and lists what would be added, what is already there (matched by result id, so importing twice adds nothing) and what it cannot read, with a reason for each. Nothing is written until you confirm.</li>
+        <li><b>Scores are recomputed, never trusted.</b> Each imported result is scored again by the site's own scoring; if the file's score differs, the page shows both and keeps the recomputed one. A cell is only ever read as text, a date or a number: nothing in the file is run.</li>
+        <li><b>Writes go only to your own Drive,</b> into the same encrypted spreadsheets the site already uses, under your own key.</li>
+        <li><b>Scope.</b> Recommended: results, paper scores and profile together, so a move loses nothing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Who builds what</p>
+        <h2>Upstream, in two parts</h2>
+      </div>
+      <ul class="note-list">
+        <li><b>The template's API:</b> a new version from its keeper, with export and import of the encrypted store (the frozen v0.8 is never edited). It would serve every health site built on the template, not only My Knee Score.</li>
+        <li><b>The page:</b> from My Knee Score's keeper, on My area, beside the CSV download, with the same reviews as every change (code review and a security scan).</li>
+        <li><b>Copies such as this one</b> pick it up as an upstream release; nothing is added to the copy itself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Never</p>
+        <h2>What this must not become</h2>
+      </div>
+      <ul class="note-list">
+        <li>No results through a server, a shared link, a repository or an agent: the file is made and read in your browser, and goes where you put it.</li>
+        <li>No silent writes: every import shows its preview first.</li>
+        <li>No change to how a score is worked out.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; 2026 mykneescore.com</p>
+    <p><a href="/index.html#quiz">Take the test</a> &middot; <a href="/my-scores.html">My area</a> &middot; <a href="#top">Back to top</a></p>
+    <p class="foot-version">Proposal written 17 December 2026, on Dinis Cruz's copy of My Knee Score</p>
+    <p class="foot-find">Technology by <a href="https://riskmandate.ai/" target="_blank" rel="noopener">RiskMandate</a> &middot; Sponsor: <a href="https://www.omkneehealth.com" target="_blank" rel="noopener">OmKneeHealth</a></p>
+    <p class="foot-find">Information, not medical advice. &middot; <a href="/privacy.html">Privacy</a> &middot; <span data-sg-obs-panel></span> &middot; <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
