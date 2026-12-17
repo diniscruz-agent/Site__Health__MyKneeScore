@@ -1,0 +1,26 @@
+/* The check-in page (site/fork/check-in.html). Only in the fork diniscruz-agent/Site__Health__MyKneeScore; see FORK.md. */
+.ci-wrap{max-width:52rem}
+.ci-status{font-weight:600}
+.ci-profile{margin:.4rem 0 1.4rem}
+.ci-h{margin:1.6rem 0 .6rem}
+.ci-hint{margin:0 0 .8rem}
+.ci-q{border:1px solid #c9c2b0;border-radius:10px;padding:.7rem 1rem .5rem;margin:0 0 .8rem;background:#fffdf7}
+.ci-q legend{font-weight:600;padding:0 .3rem}
+.ci-q.ci-changed{border-color:#8a5a00;box-shadow:0 0 0 2px #e9c46a}
+.ci-opts{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:.3rem 0}
+.ci-opt,.ci-key{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #b9b2a0;border-radius:999px;padding:.3rem .7rem;cursor:pointer;background:#fff;color:#1d2b22}
+.ci-opt:has(input:checked),.ci-key:has(input:checked){background:#16372a;color:#fff;border-color:#16372a}
+.ci-opt input,.ci-key input{accent-color:#16372a}
+.ci-key input{position:absolute;opacity:0;width:1px;height:1px}
+.ci-key:has(input:focus-visible){outline:3px solid #8a5a00;outline-offset:2px}
+.ci-key{min-width:2.4rem;justify-content:center;position:relative}
+.ci-last{margin:.25rem 0 0;font-size:.9rem;color:#4a4a44}
+.ci-bands{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem}
+.ci-band{display:flex;flex-direction:column;gap:.25rem}
+.ci-band-keys{display:flex;gap:.3rem}
+.ci-band-label{font-size:.85rem;color:#4a4a44}
+.ci-bar{position:sticky;bottom:0;background:#f6f1e4;border-top:1px solid #c9c2b0;padding:.6rem 0;margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+.ci-score{margin:0;font-weight:600}
+.ci-btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:.6rem 1.2rem;background:#16372a;color:#fff;cursor:pointer}
+.ci-btn:disabled{background:#7d8a82;cursor:not-allowed}
+.ci-history ol{padding-left:1.2rem}

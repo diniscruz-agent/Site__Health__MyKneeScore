@@ -16,7 +16,7 @@ Dinis, 17 Dec 2026: "really try to keep your changes in easy to see and maintain
 
 | Where | What |
 |---|---|
-| `fork/` | everything the fork adds to how the site is built: `fork.json` (where it came from, the fork's wording) and `build.mjs` (the build step) |
+| `fork/` | everything the fork adds to how the site is built and checked: `fork.json` (where it came from, wording, bar, menu), `build.mjs` (the build step), `run.sh` (tests then build; the one step `pages.yml` and `tools/check.sh` call) and `tests/` |
 | `site/fork/` | pages only the fork has (served at `/Site__Health__MyKneeScore/fork/`), such as proposals for upstream |
 | `FORK.md` | this file |
 
@@ -40,7 +40,8 @@ to this fork's standard: signed commits, `bash tools/check.sh`, code review and 
      rewording stops the build at the merge instead of leaving a stale notice;
   3. `fork/fork.json` `bar`: the fork bar on every page (but the API's): which copy this is, **the same page on the original**
      (Dinis: "an easy way to move between the fork and the original one"), What differs (`site/fork/`), Debug. Plain links and
-     `site/fork/fork.css`, no script. The fork's own pages (`site/fork/`) keep their links to the original as written.
+     `site/fork/fork.css`, no script. The fork's own pages (`site/fork/`) keep their links to the original as written;
+  4. `fork/fork.json` `menu_hide`: top-menu items left out (Female Knee Score, Paediatrics, Advanced scores; Dinis, 17 Dec 2026).
 - **`site/js/config.js`**: the fork's origin (`https://diniscruz-agent.github.io`) and Google client id: upstream's own Web client,
   with the fork's origin added by Dinis (17 Dec 2026). Same Cloud project, so the fork reads the same Drive data.
 - **`site/js/sg-obs-config.js`**: visit counting kept on and into the same stats as upstream (Dinis, 17 Dec 2026), with
@@ -52,7 +53,7 @@ to this fork's standard: signed commits, `bash tools/check.sh`, code review and 
 | `site/CNAME` | the fork's address | no (identity) |
 | `site/js/config.js` | the fork's origin; upstream's client id | no (identity) |
 | `site/js/sg-obs-config.js` | the fork's host added; privacy links absolute | the host is now in upstream's template too (Site__Template__Observability 98bbfaa) |
-| `.github/workflows/pages.yml`, `tools/check.sh` | one added step: `node fork/build.mjs _site` | yes: a no-op without `fork/` |
+| `.github/workflows/pages.yml`, `tools/check.sh` | one added step: `bash fork/run.sh _site` | yes: a no-op without `fork/` |
 | `site/js/admin-changes.mjs`, `site/js/mks-debug.mjs` | three root paths found from the module's own address | yes |
 | `.github/ci/quality.mjs`, `.github/ci/axe.mjs` | internal links and the local test server read under the base path | yes (seeded by SovereignWebsite__IaC) |
 | `tests/ui-drive.test.mjs` | origin from `config.js`; skips with no client id | yes |
@@ -73,6 +74,10 @@ one step at a time:
 | v0.1.41 (the fork point) | 7dd5911 | (the fork) | 17 Dec 2026 |
 
 ## Pages only the fork has
+- [`site/fork/check-in.html`](site/fork/check-in.html) (`site/fork/js/check-in.mjs`, `check-in.css`): every question on one page, set
+  to the last saved answers, changes marked, score and its change; details shown, not asked; a 0 to 10 scale per knee (0 to 2
+  discomfort, 3 to 6 stiffness, 7 to 10 pain) in its own spreadsheet, "My Knee Score knee scale". Results are saved as the
+  original saves them. Tested in `fork/tests/check-in.test.mjs`.
 - [`site/fork/index.html`](site/fork/index.html): What differs: what is different now, what Dinis asked for next, how the fork is kept.
 - [`site/fork/data-import-export.html`](site/fork/data-import-export.html): a proposal for upstream, importing and exporting a
   person's data (Dinis, 17 Dec 2026).

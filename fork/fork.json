@@ -31,5 +31,10 @@
  "bar": {
   "label": "Dinis's copy of My Knee Score",
   "original": "This page on the original"
- }
+ },
+ "menu_hide": [
+  "female-knee-score.html",
+  "paediatrics.html",
+  "advanced/index.html"
+ ]
 }
