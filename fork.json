@@ -1,9 +1,31 @@
 {
- "about": "This repository is a fork. The fork's identity is this file, site/CNAME and site/js/config.js; everything else follows upstream. See FORK.md.",
+ "about": "This repository is a fork. The fork's identity is this file, site/CNAME and site/js/config.js; everything else follows upstream. Wording that must differ on the fork is in text (applied to the built site only, each find must match exactly once). See FORK.md.",
  "upstream": "SovereignWebsite/Site__Health__MyKneeScore",
  "upstream_branch": "dev",
  "upstream_origin": "https://mykneescore.health.sovereignweb.site",
- "keep_as_is": ["api/"],
+ "keep_as_is": [
+  "api/"
+ ],
  "owner": "diniscruz-agent",
- "kept_by": "cl-8.mykneescore-fork@dinis"
+ "kept_by": "cl-8.mykneescore-fork@dinis",
+ "text": [
+  {
+   "file": "privacy.html",
+   "why": "FK-R1 (cl-8.programme.dev, Site__Agent__Dev 18e6ef2): this copy's visits go to the original's report",
+   "find": "so only this site's private report can read it",
+   "replace": "so only the private report of the original My Knee Score (mykneescore.health.sovereignweb.site) can read it (visits to this copy are counted into that report)"
+  },
+  {
+   "file": "privacy.html",
+   "why": "FK-R1",
+   "find": "The counts are kept private, for the people running this site.",
+   "replace": "The counts are kept private, for the people running the original My Knee Score; this copy's visits show there under paths starting /Site__Health__MyKneeScore/."
+  },
+  {
+   "file": "privacy.html",
+   "why": "FK-R2: saving is off until this copy has its own Google client",
+   "find": "If you choose to save a result, it goes to your own Google Drive, and nowhere else.",
+   "replace": "If you choose to save a result, it goes to your own Google Drive, and nowhere else. On this copy, saving is off until it has its own Google sign-in: your score is shown but not saved."
+  }
+ ]
 }
