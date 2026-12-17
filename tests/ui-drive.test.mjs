@@ -11,7 +11,10 @@ const require = createRequire(import.meta.url);
 let chromium = null;
 try { ({ chromium } = require('playwright')); } catch { try { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); } catch { /* not installed */ } }
 const ROOT = new URL('../site/', import.meta.url).pathname;
-const ORIGIN = 'https://mykneescore.health.sovereignweb.site';
+// Changed in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026): the origin comes from site/js/config.js, and the
+// test skips while the site has no Google client id (the panel is hidden then). See FORK.md.
+const { config } = await import('../site/js/config.js');
+const ORIGIN = config.origin;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
 
 // fail: { grant: n, save: n } makes the first n calls of each fail.
@@ -81,7 +84,7 @@ async function answerAll(pg) {
   await pg.waitForSelector('#result.show');
 }
 
-test('Drive panel flows in the browser', { skip: !chromium && 'Playwright is not installed here' }, async (t) => {
+test('Drive panel flows in the browser', { skip: (!chromium && 'Playwright is not installed here') || (!config.clientId && 'no Google client id in site/js/config.js: the Drive panel is hidden') }, async (t) => {
   const browser = await chromium.launch();
   try {
     await t.test('signed in at the start, a failed automatic save can be retried with the button', async () => {

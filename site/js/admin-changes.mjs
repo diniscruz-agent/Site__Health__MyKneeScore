@@ -1,11 +1,13 @@
 // /admin/changes/: every recorded change from this build's /changes.json (written by .github/ci/build.mjs from the git
 // history), grouped by version, newest first. Text only (textContent).
+// Changed in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026): changes.json is found from this module's
+// own address, so the page works under a base path too (see FORK.md).
 const box = document.getElementById('ccAll');
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
 async function show() {
   let data;
-  try { const r = await fetch('/changes.json', { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status)); data = await r.json(); }
+  try { const r = await fetch(new URL('../changes.json', import.meta.url), { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status)); data = await r.json(); }
   catch { box.replaceChildren(el('p', null, 'The change list is made when the site is deployed; it could not be read here.')); return; }
   const groups = new Map();
   for (const c of data.changes || []) { if (!groups.has(c.version)) groups.set(c.version, []); groups.get(c.version).push(c); }

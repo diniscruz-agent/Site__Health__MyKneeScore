@@ -8,7 +8,12 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 const dir = process.argv[2] || '_site';
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain' };
-const server = createServer((q, r) => { let f = join(dir, decodeURI(q.url.split('?')[0])); if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (!existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); r.end(readFileSync(f)); });
+// Changed in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026): a github.io address (host/path in CNAME) serves the
+// site under /path/, and the build gives every root link that prefix; the local server answers those too (FORK.md).
+const cname = existsSync(join(dir, 'CNAME')) ? readFileSync(join(dir, 'CNAME'), 'utf8').trim() : '';
+const basePath = cname.includes('/') ? `/${cname.split('/').slice(1).join('/').replace(/^\/+|\/+$/g, '')}` : '';
+const unbase = (u) => (basePath && (u === basePath || u.startsWith(`${basePath}/`)) ? u.slice(basePath.length) || '/' : u);
+const server = createServer((q, r) => { let f = join(dir, decodeURI(unbase(q.url.split('?')[0]))); if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (!existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); r.end(readFileSync(f)); });
 await new Promise((ok) => server.listen(0, ok)); const base = `http://127.0.0.1:${server.address().port}`;
 const paths = [];
 const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) { const p = join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html') && !/<meta\s+http-equiv="refresh"/i.test(readFileSync(p, 'utf8'))) { const rel = '/' + p.slice(dir.length).replace(/^[\\/]+/, '').split(/[\\/]/).join('/'); paths.push(rel.endsWith('/index.html') ? rel.slice(0, -'index.html'.length) : rel === '/index.html' ? '/' : rel); } } };

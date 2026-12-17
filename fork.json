@@ -1,0 +1,9 @@
+{
+ "about": "This repository is a fork. The fork's identity is this file, site/CNAME and site/js/config.js; everything else follows upstream. See FORK.md.",
+ "upstream": "SovereignWebsite/Site__Health__MyKneeScore",
+ "upstream_branch": "dev",
+ "upstream_origin": "https://mykneescore.health.sovereignweb.site",
+ "keep_as_is": ["api/"],
+ "owner": "diniscruz-agent",
+ "kept_by": "cl-8.mykneescore-fork@dinis"
+}
