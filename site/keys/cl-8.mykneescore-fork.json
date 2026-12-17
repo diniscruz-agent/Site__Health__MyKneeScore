@@ -1,0 +1,17 @@
+{
+  "agent": "cl-8.mykneescore-fork@dinis",
+  "session": "https://claude.ai/code/session_015gaHddaubLDd1vDyWB6d96",
+  "status": "active",
+  "fingerprint": "sha256:bed7981308f2e1c5",
+  "signing_fingerprint": "sha256:a42812b9963860e5",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBK8g7L5c/e6hUk6/xWbKMHFPKsz2n+3+7dRR15bYMZJ/ZW4qQGBmfWCLZK9xw4DhDM/OGAUooKWAT/mgw+TvjCc=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnYwLq6lEF2Kw1iqXKEsF\npsJ2aoZSldlvbUPORdmR+hjn4403A16kuNtKT9nG0pByXVtZ1QsUorNBHINi5CXH\ndmTSUBt3FP01V4hh9F+xJ6j09f0pYTqRxmYPXt1BGGJPhDzHG47XjNrlqzVdMsPh\nfE9/dsYy7rrU8Uz/3vzWOyMuUnYx7hVcJ/Z/8QtnJSyTZWL/q67AC6HDBEr5ZW6e\n0FO8s6jIx9ePQz+jYaHX8GykPONTWsOPMHABGjFqQrncNVVnRCYSZQUUFlQ8R6GH\nz8USRrqCQy3XIZsP8YTMI1z5/sQweTukCU8oOp8MkKYnLjzJJDFFmqvfjFimWfS4\nCmOdNU57BRYxvR9UO7kGVCElLYl+Spi8kk1wP4v9iJJ12lUEsdNDxFlwhXGpied9\nKyiNNh3yVT+TzWa0fhcoht0MEfM5ykZQL9OyM7P+sw95u7tvvBZMFdIacvDceO1K\ngaldn0ApzNr9Xnli5eaNDy4RcyZ+PCoUXiZS09vL/fwahq/g99q6yeZGtzKzqNej\n8RvDHUkiF9sLQKvLUotT24U0BQX0FotC/zNWPp2gbTwA35I3mjQ30ufgslNoIrM+\nxbKsosC6XzrUHt4DRZ1fb4pKe0yq87YpbPtB0Hsp4H5fK6XlOvoXhDBc4kqzEAMo\nPKe4dl9wZHXXmL2bbNv8XTECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEryDsvlz97qFSTr/FZsowcU8qzPaf\n7f7t1FHXltgxkn9lbipAYGZ9YItkr3HDgOEMz84YBSigpYBP+aDD5O+MJw==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-8-mykneescore-fork-sovereignwebsite",
+    "fingerprint": "sha256:bed7981308f2e1c5",
+    "signing_fingerprint": "sha256:a42812b9963860e5"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
