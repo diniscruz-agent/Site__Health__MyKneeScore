@@ -16,13 +16,25 @@ Dinis, 17 Dec 2026: "really try to keep your changes in easy to see and maintain
 
 | Where | What |
 |---|---|
-| `fork/` | everything the fork adds to how the site is built and checked: `fork.json` (where it came from, wording, bar, menu), `build.mjs` (the build step), `run.sh` (tests then build; the one step `pages.yml` and `tools/check.sh` call) and `tests/` |
+| `fork/` | everything the fork adds to how the site is built and checked: `fork.json` (where it came from, wording, bar, menu), `build.mjs` (the build step), `run.sh` (build then tests; the one step `pages.yml` and `tools/check.sh` call) and `tests/` |
 | `site/fork/` | pages only the fork has (served at `/Site__Health__MyKneeScore/fork/`), such as proposals for upstream |
 | `FORK.md` | this file |
 
 Upstream's own files are changed only where there is no other way, by a line or two, each marked with a
 "Changed in the fork" comment and listed below. Upstream's pages (`site/*.html`) are never edited, so each upstream release
 merges without conflicts.
+
+## Every customisation is reversible with the switch
+Dinis, 17 Dec 2026: "the customisations need to be 100% reversible with that toggle". The fork bar has a switch,
+**Customisations: on/off** (`site/fork/js/toggle.js`, kept in this browser only). Off, this copy behaves as the original:
+- the build never removes anything: what the fork hides is marked `fork-hide` (shown when off), what it adds is marked
+  `fork-only` (hidden when off), and the fork's pages show a note and do nothing while off;
+- data stays the original's: the check-in saves results exactly as the original does; anything new (the knee scale) goes to
+  spreadsheets of its own, which the original never reads, so switching never strands or changes a result;
+- not switchable, because the copy needs them to work: its address, its sign-in setup, and the true sentences about where
+  its visit counts go (`fork.json` `text`).
+`fork/tests/toggle.test.mjs` checks it on the built site: on, off (the original's menu, no check-in), across pages, on again.
+Every new customisation follows the same rule and gets its own line in that test.
 
 ## Sign-in and the account's other sites (FK-R5)
 The Google client's origin `https://diniscruz-agent.github.io` covers every GitHub Pages site of the diniscruz-agent account, not
@@ -41,7 +53,8 @@ to this fork's standard: signed commits, `bash tools/check.sh`, code review and 
   3. `fork/fork.json` `bar`: the fork bar on every page (but the API's): which copy this is, **the same page on the original**
      (Dinis: "an easy way to move between the fork and the original one"), What differs (`site/fork/`), Debug. Plain links and
      `site/fork/fork.css`, no script. The fork's own pages (`site/fork/`) keep their links to the original as written;
-  4. `fork/fork.json` `menu_hide`: top-menu items left out (Female Knee Score, Paediatrics, Advanced scores; Dinis, 17 Dec 2026).
+  4. `fork/fork.json` `menu_hide`: top-menu items hidden while customisations are on (Female Knee Score, Paediatrics,
+     Advanced scores; Dinis, 17 Dec 2026); marked, not removed, so the switch shows them again.
 - **`site/js/config.js`**: the fork's origin (`https://diniscruz-agent.github.io`) and Google client id: upstream's own Web client,
   with the fork's origin added by Dinis (17 Dec 2026). Same Cloud project, so the fork reads the same Drive data.
 - **`site/js/sg-obs-config.js`**: visit counting kept on and into the same stats as upstream (Dinis, 17 Dec 2026), with

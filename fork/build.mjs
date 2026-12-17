@@ -41,8 +41,9 @@ for (const t of fork.text || []) {
 if (texts) console.log(`fork build: ${texts} fork wording changes applied`);
 
 // A shorter top menu (fork.json menu_hide; Dinis, 17 Dec 2026: "remove from the top navigation the stuff that's not
-// relevant to me"): in each page's <ul id="mainMenu">, an item whose link ends in one of these paths is left out. The
-// pages themselves stay, reachable by address and from their other links.
+// relevant to me"): in each page's <ul id="mainMenu">, an item whose link ends in one of these paths is marked fork-hide,
+// hidden while the customisations are on and shown again when they are off (Dinis: "the customisations need to be 100%
+// reversible with that toggle"; site/fork/js/toggle.js, fork.css). Nothing is removed from the page.
 let hidden = 0;
 if ((fork.menu_hide || []).length) {
   const pages = []; const find = (d) => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) find(f); else if (f.endsWith('.html')) pages.push(f); } };
@@ -52,10 +53,14 @@ if ((fork.menu_hide || []).length) {
     if (keep.some((k) => relative(dir, f).split('\\').join('/').startsWith(k))) continue;
     const s0 = readFileSync(f, 'utf8');
     const s1 = s0.replace(/(<ul id="mainMenu"[^>]*>)([\s\S]*?)(<\/ul>)/i, (m, open, body, close) =>
-      open + body.replace(/[ \t]*<li\b[^>]*>\s*<a\b[^>]*\bhref="([^"]*)"[^>]*>[\s\S]*?<\/a>\s*<\/li>\n?/gi, (li, href) => (hides(href) ? (hidden++, '') : li)) + close);
+      open + body.replace(/[ \t]*<li\b[^>]*>\s*<a\b[^>]*\bhref="([^"]*)"[^>]*>[\s\S]*?<\/a>\s*<\/li>\n?/gi, (li, href) => {
+        if (!hides(href)) return li;
+        hidden++;
+        return li.replace(/<li\b([^>]*)>/i, (tag, attrs) => (/\bclass="/i.test(attrs) ? `<li${attrs.replace(/\bclass="/i, 'class="fork-hide ')}>` : `<li class="fork-hide"${attrs}>`));
+      }) + close);
     if (s1 !== s0) writeFileSync(f, s1);
   }
-  console.log(`fork build: ${hidden} top-menu items left out (${fork.menu_hide.join(', ')})`);
+  console.log(`fork build: ${hidden} top-menu items hidden while customisations are on (${fork.menu_hide.join(', ')})`);
 }
 
 // The fork bar (fork.json bar), on every page but the frozen API's: which copy this is, the same page on the original
@@ -77,10 +82,11 @@ if (fork.bar) {
     const bar = `<nav class="fork-bar" aria-label="Which copy of the site">` +
       `<span class="fork-bar-who">${esc(fork.bar.label)}</span>` +
       `<a href="${esc(onOriginal)}">${esc(fork.bar.original || 'This page on the original')}</a>` +
-      `<a href="${own('fork/check-in.html')}">Check-in</a>` +
+      `<a class="fork-only" href="${own('fork/check-in.html')}">Check-in</a>` +
       `<a href="${own('fork/index.html')}">What differs</a>` +
-      `<a href="${own('admin/requests.html')}">Debug</a></nav>`;
-    s = s.replace(/<\/head>/i, `<link rel="stylesheet" href="${own('fork/fork.css')}">\n</head>`);
+      `<a href="${own('admin/requests.html')}">Debug</a>` +
+      `<button type="button" class="fork-toggle" id="forkToggle" aria-pressed="true">Customisations: on</button></nav>`;
+    s = s.replace(/<\/head>/i, `<script src="${own('fork/js/toggle.js')}"></script>\n<link rel="stylesheet" href="${own('fork/fork.css')}">\n</head>`);
     // After a leading skip link, so it stays the first thing on the page (axe "region").
     s = /<body[^>]*>\s*<a class="skip"[^>]*>[^<]*<\/a>/i.test(s) ? s.replace(/<body[^>]*>\s*<a class="skip"[^>]*>[^<]*<\/a>/i, (m) => `${m}\n${bar}`) : s.replace(/<body[^>]*>/i, (m) => `${m}\n${bar}`);
     writeFileSync(f, s); bars++;
