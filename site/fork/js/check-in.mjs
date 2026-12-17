@@ -29,7 +29,7 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const optionLabel = (q, v) => q.options.find((o) => o.value === v)?.label ?? '';
 
-let store = null, last = null, lastScale = null, history = [];
+let store = null, last = null, lastScale = null, history = [], started = false;
 
 // The questions, each with its choices; checked() reads the form.
 function drawQuestions() {
@@ -152,6 +152,8 @@ async function save() {
 }
 
 async function start() {
+  if (started) return;
+  started = true;
   drawQuestions(); refresh();
   $('ciSave').addEventListener('click', save);
   if (!enabled()) { $('ciStatus').textContent = 'Saving works only on this copy\'s own address.'; return; }
@@ -166,4 +168,9 @@ async function start() {
     connect(store).then(load, (err) => { $('ciGo').disabled = false; $('ciStatus').textContent = errorText(err); });
   });
 }
-if (typeof document !== 'undefined' && document.getElementById('ciForm')) start();
+// Only while the customisations are on (site/fork/js/toggle.js); switched on later, it starts then.
+const customisationsOn = () => !document.documentElement.classList.contains('fork-off');
+if (typeof document !== 'undefined' && document.getElementById('ciForm')) {
+  if (customisationsOn()) start();
+  else document.addEventListener('fork-customisations', (e) => { if (e.detail.on) start(); });
+}
