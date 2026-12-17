@@ -2,7 +2,7 @@
 // (fork.json upstream_origin) becomes the fork's own (https:// + site/CNAME, a host or host/path), so canonical,
 // Open Graph, sitemap and llms.txt addresses name the fork while the pages in site/ stay byte for byte as upstream's,
 // and each upstream release merges without conflicts. Paths in keep_as_is (the frozen API copy) are not touched.
-// No fork.json: nothing to do. Added in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026); see FORK.md.
+// Also applies fork.json text (the fork's own wording). No fork.json: nothing to do. Added in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026); see FORK.md.
 // node .github/ci/fork-address.mjs [_site]
 import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
@@ -27,4 +27,14 @@ const visit = (f) => {
   if (n) { writeFileSync(f, out); files++; links += n; }
 };
 walk(dir);
+// Fork wording (fork.json text): sentences that must say something else on the fork, replaced in the built site only.
+// Each find must occur exactly once in its file, or the build stops: an upstream rewording is caught at the merge.
+let texts = 0;
+for (const t of fork.text || []) {
+  const f = join(dir, t.file); const s = existsSync(f) ? readFileSync(f, 'utf8') : '';
+  const n = s.split(t.find).length - 1;
+  if (n !== 1) { console.error(`fork-address: fork.json text for ${t.file} found ${n} times (needs exactly 1): ${t.find.slice(0, 80)}`); process.exit(1); }
+  writeFileSync(f, s.replace(t.find, () => t.replace)); texts++;
+}
+if (texts) console.log(`fork-address: ${texts} fork wording changes applied`);
 console.log(`fork-address: ${links} links in ${files} files now name ${to} (was ${from}); kept as is: ${keep.join(', ') || 'none'}`);

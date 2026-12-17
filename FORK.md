@@ -19,6 +19,9 @@ So that each upstream release merges without conflicts, the fork changes as litt
 - **`.github/ci/fork-address.mjs`** (one step in `pages.yml` and `tools/check.sh`): in the built site only, every absolute link
   to upstream's address (canonical, Open Graph, sitemap, llms.txt) becomes the fork's. `site/` keeps upstream's pages byte
   for byte. The frozen API copy (`site/api/`) is left as is.
+- **`fork.json` `text`**: sentences that must say something else on the fork (the privacy page: visits are counted into the
+  original's report; saving is off until the fork has its own Google client). Applied to the built site only; each must match
+  exactly once, so an upstream rewording stops the build at the merge instead of leaving a stale notice.
 - **`site/js/config.js`**: the fork's origin (`https://diniscruz-agent.github.io`) and Google client id (empty until the
   fork has its own Web client for that origin; until then the Drive panel stays hidden and the page works as the original).
 - **`site/js/sg-obs-config.js`**: visit counting kept on and into the same stats as upstream (Dinis, 17 Dec 2026), with
