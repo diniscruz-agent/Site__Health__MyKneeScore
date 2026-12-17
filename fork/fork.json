@@ -27,5 +27,9 @@
    "find": "Your area is available on mykneescore.health.sovereignweb.site once Google sign-in has loaded.",
    "replace": "Your area is available here once Google sign-in has loaded."
   }
- ]
+ ],
+ "bar": {
+  "label": "Dinis's copy of My Knee Score",
+  "original": "This page on the original"
+ }
 }
