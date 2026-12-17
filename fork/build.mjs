@@ -40,6 +40,24 @@ for (const t of fork.text || []) {
 }
 if (texts) console.log(`fork build: ${texts} fork wording changes applied`);
 
+// A shorter top menu (fork.json menu_hide; Dinis, 17 Dec 2026: "remove from the top navigation the stuff that's not
+// relevant to me"): in each page's <ul id="mainMenu">, an item whose link ends in one of these paths is left out. The
+// pages themselves stay, reachable by address and from their other links.
+let hidden = 0;
+if ((fork.menu_hide || []).length) {
+  const pages = []; const find = (d) => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) find(f); else if (f.endsWith('.html')) pages.push(f); } };
+  find(dir);
+  const hides = (href) => fork.menu_hide.some((h) => { const p = href.split(/[?#]/)[0]; return p === h || p.endsWith('/' + h); });
+  for (const f of pages) {
+    if (keep.some((k) => relative(dir, f).split('\\').join('/').startsWith(k))) continue;
+    const s0 = readFileSync(f, 'utf8');
+    const s1 = s0.replace(/(<ul id="mainMenu"[^>]*>)([\s\S]*?)(<\/ul>)/i, (m, open, body, close) =>
+      open + body.replace(/[ \t]*<li\b[^>]*>\s*<a\b[^>]*\bhref="([^"]*)"[^>]*>[\s\S]*?<\/a>\s*<\/li>\n?/gi, (li, href) => (hides(href) ? (hidden++, '') : li)) + close);
+    if (s1 !== s0) writeFileSync(f, s1);
+  }
+  console.log(`fork build: ${hidden} top-menu items left out (${fork.menu_hide.join(', ')})`);
+}
+
 // The fork bar (fork.json bar), on every page but the frozen API's: which copy this is, the same page on the original
 // (Dinis, 17 Dec 2026: "an easy way to move between the fork and the original one"), what differs, and debug mode.
 // Plain links and one stylesheet (site/fork/fork.css): no script, so the pages' Content-Security-Policy is unchanged.
@@ -59,6 +77,7 @@ if (fork.bar) {
     const bar = `<nav class="fork-bar" aria-label="Which copy of the site">` +
       `<span class="fork-bar-who">${esc(fork.bar.label)}</span>` +
       `<a href="${esc(onOriginal)}">${esc(fork.bar.original || 'This page on the original')}</a>` +
+      `<a href="${own('fork/check-in.html')}">Check-in</a>` +
       `<a href="${own('fork/index.html')}">What differs</a>` +
       `<a href="${own('admin/requests.html')}">Debug</a></nav>`;
     s = s.replace(/<\/head>/i, `<link rel="stylesheet" href="${own('fork/fork.css')}">\n</head>`);
