@@ -6,7 +6,8 @@
 @media print{.fork-bar{display:none}}
 /* Pages with the family credit in their top corner (admin, agents, policy, start): move it below the bar. */
 .fork-bar ~ .family-credit{margin-top:2.3rem}
-@media (max-width:599px){.fork-bar ~ .family-credit{margin-top:4.2rem}}
+/* Below 600 px the bar can wrap to several rows, so the credit leaves its fixed spot and follows the bar (FB-R2). */
+@media (max-width:599px){.fork-bar ~ .family-credit{position:static;margin:.4rem .75rem 0 auto;width:max-content}}
 /* The customisations switch (site/fork/js/toggle.js): fork-hide is hidden while on, fork-only while off. */
 html:not(.fork-off) .fork-hide{display:none !important}
 html.fork-off .fork-only{display:none !important}
@@ -15,3 +16,5 @@ html.fork-off .fork-off-note{display:block}
 .fork-toggle{font:inherit;font-weight:600;color:#3b2a06;background:#ffe3a3;border:0;border-radius:999px;padding:.1rem .7rem;cursor:pointer}
 .fork-toggle[aria-pressed="false"]{background:#fff6de}
 .fork-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Long addresses in the fork's wording and pages wrap instead of scrolling sideways at 320 px (FB-R3). */
+.note-list li{overflow-wrap:anywhere}
