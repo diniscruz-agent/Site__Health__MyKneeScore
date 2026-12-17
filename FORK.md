@@ -37,7 +37,10 @@ to this fork's standard: signed commits, `bash tools/check.sh`, code review and 
      frozen API copy) is left as is;
   2. `fork/fork.json` `text`: sentences that must say something else on the fork (the privacy page: visits are counted into the
      original's report; My Scores: the note before sign-in loads names this site). Each must match exactly once, so an upstream
-     rewording stops the build at the merge instead of leaving a stale notice.
+     rewording stops the build at the merge instead of leaving a stale notice;
+  3. `fork/fork.json` `bar`: the fork bar on every page (but the API's): which copy this is, **the same page on the original**
+     (Dinis: "an easy way to move between the fork and the original one"), What differs (`site/fork/`), Debug. Plain links and
+     `site/fork/fork.css`, no script. The fork's own pages (`site/fork/`) keep their links to the original as written.
 - **`site/js/config.js`**: the fork's origin (`https://diniscruz-agent.github.io`) and Google client id: upstream's own Web client,
   with the fork's origin added by Dinis (17 Dec 2026). Same Cloud project, so the fork reads the same Drive data.
 - **`site/js/sg-obs-config.js`**: visit counting kept on and into the same stats as upstream (Dinis, 17 Dec 2026), with
@@ -70,5 +73,6 @@ one step at a time:
 | v0.1.41 (the fork point) | 7dd5911 | (the fork) | 17 Dec 2026 |
 
 ## Pages only the fork has
+- [`site/fork/index.html`](site/fork/index.html): What differs: what is different now, what Dinis asked for next, how the fork is kept.
 - [`site/fork/data-import-export.html`](site/fork/data-import-export.html): a proposal for upstream, importing and exporting a
   person's data (Dinis, 17 Dec 2026).

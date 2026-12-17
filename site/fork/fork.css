@@ -1,0 +1,9 @@
+/* The fork bar (fork/build.mjs puts it on every page). Only in the fork diniscruz-agent/Site__Health__MyKneeScore; see FORK.md. */
+.fork-bar{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;padding:.35rem 1rem;background:#3b2a06;color:#fff6de;font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fork-bar-who{font-weight:600}
+.fork-bar a{color:#ffe3a3;text-decoration:underline;text-underline-offset:2px}
+.fork-bar a:hover,.fork-bar a:focus-visible{color:#fff}
+@media print{.fork-bar{display:none}}
+/* Pages with the family credit in their top corner (admin, agents, policy, start): move it below the bar. */
+.fork-bar ~ .family-credit{margin-top:2.3rem}
+@media (max-width:599px){.fork-bar ~ .family-credit{margin-top:4.2rem}}

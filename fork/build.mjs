@@ -15,6 +15,8 @@ if (!from || !cname) { console.error('fork build: fork/fork.json upstream_origin
 const to = `https://${cname.replace(/\/+$/, '')}`;
 if (to === from) process.exit(0);
 const keep = (fork.keep_as_is || []).map((p) => p.replace(/^\/+/, ''));
+// The fork's own pages (site/fork/) link to the original on purpose: their links to it are not rewritten.
+const ownPages = ['fork/'];
 const TEXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.mjs', '.css', '.md', '.webmanifest']);
 // from + '/' or from at the end of a token (quote, space, <, ), #, ?): never a longer host that starts the same.
 const re = new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[/"\'\\s<)#?]|$)', 'g');
@@ -22,7 +24,7 @@ let files = 0, links = 0;
 const walk = (d) => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else visit(f); } };
 const visit = (f) => {
   const rel = relative(dir, f).split('\\').join('/');
-  if (!TEXT.has(extname(f)) || keep.some((k) => rel.startsWith(k))) return;
+  if (!TEXT.has(extname(f)) || keep.some((k) => rel.startsWith(k)) || ownPages.some((k) => rel.startsWith(k))) return;
   const s = readFileSync(f, 'utf8'); let n = 0; const out = s.replace(re, () => (n++, to));
   if (n) { writeFileSync(f, out); files++; links += n; }
 };
@@ -37,4 +39,33 @@ for (const t of fork.text || []) {
   writeFileSync(f, s.replace(t.find, () => t.replace)); texts++;
 }
 if (texts) console.log(`fork build: ${texts} fork wording changes applied`);
+
+// The fork bar (fork.json bar), on every page but the frozen API's: which copy this is, the same page on the original
+// (Dinis, 17 Dec 2026: "an easy way to move between the fork and the original one"), what differs, and debug mode.
+// Plain links and one stylesheet (site/fork/fork.css): no script, so the pages' Content-Security-Policy is unchanged.
+let bars = 0;
+if (fork.bar) {
+  const base = cname.includes('/') ? `/${cname.split('/').slice(1).join('/').replace(/^\/+|\/+$/g, '')}` : '';
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const own = (p) => `${base}/${p.replace(/^\/+/, '')}`;
+  const pages = []; const find = (d) => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) find(f); else if (f.endsWith('.html')) pages.push(f); } };
+  find(dir);
+  for (const f of pages) {
+    const rel = relative(dir, f).split('\\').join('/');
+    if (keep.some((k) => rel.startsWith(k))) continue;
+    let s = readFileSync(f, 'utf8');
+    if (!/<body[^>]*>/i.test(s) || !/<\/head>/i.test(s) || /http-equiv="refresh"/i.test(s)) continue;
+    const onOriginal = rel.startsWith('fork/') ? `${from}/` : `${from}/${rel.replace(/(^|\/)index\.html$/, '$1')}`;
+    const bar = `<nav class="fork-bar" aria-label="Which copy of the site">` +
+      `<span class="fork-bar-who">${esc(fork.bar.label)}</span>` +
+      `<a href="${esc(onOriginal)}">${esc(fork.bar.original || 'This page on the original')}</a>` +
+      `<a href="${own('fork/index.html')}">What differs</a>` +
+      `<a href="${own('admin/requests.html')}">Debug</a></nav>`;
+    s = s.replace(/<\/head>/i, `<link rel="stylesheet" href="${own('fork/fork.css')}">\n</head>`);
+    // After a leading skip link, so it stays the first thing on the page (axe "region").
+    s = /<body[^>]*>\s*<a class="skip"[^>]*>[^<]*<\/a>/i.test(s) ? s.replace(/<body[^>]*>\s*<a class="skip"[^>]*>[^<]*<\/a>/i, (m) => `${m}\n${bar}`) : s.replace(/<body[^>]*>/i, (m) => `${m}\n${bar}`);
+    writeFileSync(f, s); bars++;
+  }
+  console.log(`fork build: the fork bar on ${bars} pages`);
+}
 console.log(`fork build: ${links} links in ${files} files now name ${to} (was ${from}); kept as is: ${keep.join(', ') || 'none'}`);
