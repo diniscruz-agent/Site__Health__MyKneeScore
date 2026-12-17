@@ -1,3 +1,5 @@
+// Changed in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026): debug.css and requests.html are found
+// from this module's own address, so the panel works under a base path too (see FORK.md).
 // Debug mode: a panel on the right that pushes the page aside and shows every network call this page makes (the
 // request and response, headers and bodies) and, beside them, what the site made of the data after decryption.
 // Off unless this browser turned it on (/admin/requests.html, or ?debug=on; ?debug=off turns it off). Only the
@@ -109,7 +111,7 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 function block(title, text) { const d = el('div', 'dbg-block'); d.append(el('div', 'dbg-h', title), el('pre', 'dbg-pre', text || '(empty)')); return d; }
 
 function mount() {
-  const css = el('link'); css.rel = 'stylesheet'; css.href = '/css/debug.css'; document.head.append(css);
+  const css = el('link'); css.rel = 'stylesheet'; css.href = new URL('../css/debug.css', import.meta.url).href; document.head.append(css);
   const tab = el('button', 'dbg-tab', 'Debug'); tab.type = 'button'; tab.setAttribute('aria-expanded', 'false'); tab.setAttribute('aria-controls', 'dbgPanel');
   panel = el('aside', 'dbg-panel'); panel.id = 'dbgPanel'; panel.setAttribute('aria-label', 'Debug: network and data'); panel.hidden = true;
   const head = el('div', 'dbg-top');
@@ -124,7 +126,7 @@ function mount() {
   const off = el('button', 'dbg-btn', 'Turn off'); off.type = 'button'; off.addEventListener('click', () => { setDebug(false); location.reload(); });
   head.append(title, find, clear, save, off);
   const note = el('p', 'dbg-note', 'Every call this page makes, and the data after decryption. Kept in this page only; tokens and keys are masked. Save writes your results to a file in clear. ');
-  const more = el('a', null, 'Requests to Google'); more.href = '/admin/requests.html'; note.append(more);
+  const more = el('a', null, 'Requests to Google'); more.href = new URL('../admin/requests.html', import.meta.url).href; note.append(more);
   list = el('div', 'dbg-list');
   panel.append(head, note, list);
   tab.addEventListener('click', () => {

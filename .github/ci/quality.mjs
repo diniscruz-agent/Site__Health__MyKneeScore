@@ -6,6 +6,7 @@ import { join, relative, dirname, posix } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 const dir = process.argv[2] || '_site';
 const host = existsSync(join(dir, 'CNAME')) ? readFileSync(join(dir, 'CNAME'), 'utf8').trim() : '';
+const basePath = host.includes('/') ? `/${host.split('/').slice(1).join('/').replace(/^\/+|\/+$/g, '')}` : ''; // added in the fork (FORK.md)
 const files = []; const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p) : files.push(p); } }; walk(dir);
 const pages = files.filter((f) => f.endsWith('.html'));
 const results = []; const add = (name, errors, warnings = []) => results.push({ name, errors, warnings });
@@ -18,6 +19,9 @@ for (const p of pages) {
     let u = m[1].replace(/&amp;/g, '&');
     if (/^(mailto:|tel:|data:|javascript:|#)/.test(u)) continue;
     if (host && u.startsWith(`https://${host}/`)) u = u.slice(`https://${host}`.length);
+    // Changed in the fork diniscruz-agent/Site__Health__MyKneeScore (17 Dec 2026): a github.io address (host/path in CNAME) serves
+    // the site under /path/, and the build gives every root link that prefix; read such a link from the site's root (FORK.md).
+    if (basePath && (u === basePath || u.startsWith(`${basePath}/`))) u = u.slice(basePath.length) || '/';
     if (/^https?:\/\//.test(u)) { if (!external.has(u)) external.set(u, at); continue; }
     const path = u.split('#')[0].split('?')[0]; if (!path) continue;
     const abs = path.startsWith('/') ? path : posix.join(posix.dirname(at), path);

@@ -13,6 +13,7 @@ grep -q "SWS_OWN_SITE: '1'" "$wf" && export SWS_OWN_SITE=1
 step() { printf '\n== %s\n' "$1"; }
 step "site tests";   bash .github/ci/site-tests.sh
 step build;            node .github/ci/build.mjs
+step "fork address";   node .github/ci/fork-address.mjs _site   # added in the fork (FORK.md)
 step "link previews";  node .github/ci/share-check.mjs _site
 step quality;          node .github/ci/quality.mjs _site
 step "html validity";  npx --yes html-validate@8.24.0 --config .github/ci/htmlvalidate.json "_site/**/*.html"
