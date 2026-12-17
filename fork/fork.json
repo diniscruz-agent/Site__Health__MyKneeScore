@@ -32,6 +32,12 @@
    "why": "CI-R1 (cl-8.programme.dev, Site__Agent__Dev 185d512): the knee scale this copy's check-in saves",
    "find": "Where it is, is kept in the hidden app data folder as mykneescore.sheet.paper.json. None of it comes to us.",
    "replace": "Where it is, is kept in the hidden app data folder as mykneescore.sheet.paper.json. None of it comes to us.</li>\n        <li><b>On this copy only: the knee scale, if you use its check-in.</b> One number from 0 to 10 for each knee (0 to 2 discomfort, 3 to 6 stiffness, 7 to 10 pain) and the date, saved to a further spreadsheet, \"My Knee Score knee scale\", in your own Google Drive, encrypted in your browser like the others. Only this copy writes and reads it; the original does not. Where it is, is kept in the hidden app data folder as mykneescore.sheet.kneescale.json. To delete it, delete that spreadsheet in your Google Drive. None of it comes to us."
+  },
+  {
+   "file": "privacy.html",
+   "why": "CI-R1 point 3 (cl-8.programme.dev, Site__Agent__Dev a06d751): the customisations switch's browser key",
+   "find": "Sign out empties the panel and turns debug mode off. A link with ?debug=on turns it on for that page only.",
+   "replace": "Sign out empties the panel and turns debug mode off. A link with ?debug=on turns it on for that page only.</li>\n        <li><b>On this copy only: the customisations switch.</b> The switch in the bar at the top keeps one setting in this browser, mykneescore.fork.customisations, only when you turn the customisations off: the word \"off\", nothing about you. Turning them back on removes it."
   }
  ],
  "bar": {
