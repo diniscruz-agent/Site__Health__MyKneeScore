@@ -68,6 +68,7 @@ test('personas: their own data while on, the main data when the switch is off, a
     await pg.click('#pnAdd');
     await pg.click('button:has-text("Use Test patient A")');
     assert.equal(await pg.textContent('#pnActive'), 'Test patient A');
+    assert.equal(await pg.textContent('#forkPersonaName'), 'Test patient A', 'the bar follows at once');
     const id = await pg.evaluate(() => localStorage.getItem('mykneescore.fork.persona'));
     assert.match(id, /^p[a-z0-9]{6}$/);
     await pg.goto(host + base + '/');

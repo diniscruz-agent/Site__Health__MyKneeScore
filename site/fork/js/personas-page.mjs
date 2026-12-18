@@ -10,6 +10,10 @@ const say = (t) => { $('pnStatus').textContent = t; };
 function draw() {
   const list = listPersonas(), active = activePersona() || MAIN;
   $('pnActive').textContent = active.name;
+  // The bar names the persona in use (toggle.js fills it when a page loads): keep it right here as it changes.
+  const bar = document.getElementById('forkPersonaName'), link = document.getElementById('forkPersona');
+  if (bar) bar.textContent = active.name;
+  if (link) link.classList.toggle('fork-persona-other', active.id !== MAIN.id);
   const row = (p) => {
     const inUse = p.id === active.id;
     const li = el('li', { className: 'pn-row' + (inUse ? ' pn-in-use' : '') },
