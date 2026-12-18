@@ -64,7 +64,7 @@ to this fork's standard: signed commits, `bash tools/check.sh`, code review and 
 | File | Change | Could go upstream? |
 |---|---|---|
 | `site/CNAME` | the fork's address | no (identity) |
-| `site/js/config.js` | the fork's origin; upstream's client id | no (identity) |
+| `site/js/config.js` | the fork's origin; upstream's client id; storePrefix and spreadsheetTitle from the persona in use (`site/fork/js/persona.mjs`; the original's values for the main persona and when customisations are off) | no (identity) |
 | `site/js/sg-obs-config.js` | the fork's host added; privacy links absolute | the host is now in upstream's template too (Site__Template__Observability 98bbfaa) |
 | `.github/workflows/pages.yml`, `tools/check.sh` | one added step: `bash fork/run.sh _site` | yes: a no-op without `fork/` |
 | `site/js/admin-changes.mjs`, `site/js/mks-debug.mjs` | three root paths found from the module's own address | yes |
@@ -87,6 +87,9 @@ one step at a time:
 | v0.1.41 (the fork point) | 7dd5911 | (the fork) | 17 Dec 2026 |
 
 ## Pages only the fork has
+- [`site/fork/personas.html`](site/fork/personas.html) (`js/personas-page.mjs`, `js/persona.mjs`, `personas.css`): add, pick, rename and
+  remove personas (names and ids in this browser only). A persona's data uses the app-data prefix `mykneescore-<id>` (id "p" and
+  six letters or digits, so no name can clash) and "My Knee Score results (<name>)". The bar shows the persona in use.
 - [`site/fork/check-in.html`](site/fork/check-in.html) (`site/fork/js/check-in.mjs`, `check-in.css`): every question on one page, set
   to the last saved answers, changes marked, score and its change; details shown, not asked; a 0 to 10 scale per knee (0 to 2
   discomfort, 3 to 6 stiffness, 7 to 10 pain) in its own spreadsheet, "My Knee Score knee scale". Results are saved as the

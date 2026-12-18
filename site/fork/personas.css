@@ -1,0 +1,15 @@
+/* The personas page (site/fork/personas.html). Only in the fork diniscruz-agent/Site__Health__MyKneeScore; see FORK.md. */
+.pn-wrap{max-width:46rem}
+.pn-now{font-size:1.1rem}
+.pn-status{min-height:1.4em;font-weight:600}
+.pn-list{list-style:none;padding:0;margin:0 0 1.4rem}
+.pn-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;border:1px solid #c9c2b0;border-radius:10px;padding:.6rem .9rem;margin:0 0 .5rem;background:#fffdf7}
+.pn-row.pn-in-use{border-color:#16372a;box-shadow:0 0 0 2px #16372a}
+.pn-name{font-weight:600;margin-right:auto;overflow-wrap:anywhere}
+.pn-tag{font-size:.85rem;background:#16372a;color:#fff;border-radius:999px;padding:.1rem .6rem}
+.pn-btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:.45rem 1rem;background:#16372a;color:#fff;cursor:pointer}
+.pn-btn.pn-quiet{background:#fff;color:#16372a;border:1px solid #16372a}
+.pn-add{margin:0 0 1.4rem}
+.pn-add label{display:block;font-weight:600;margin-bottom:.3rem}
+.pn-add-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.pn-add-row input{font:inherit;flex:1 1 14rem;min-width:0;padding:.45rem .7rem;border:1px solid #8a8272;border-radius:8px;background:#fff;color:#1d2b22}

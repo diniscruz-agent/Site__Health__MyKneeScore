@@ -35,9 +35,9 @@
   },
   {
    "file": "privacy.html",
-   "why": "CI-R1 point 3 (cl-8.programme.dev, Site__Agent__Dev a06d751): the customisations switch's browser key",
+   "why": "CI-R1 point 3 (cl-8.programme.dev, Site__Agent__Dev a06d751): the customisations switch's browser key; personas (18 Dec 2026)",
    "find": "Sign out empties the panel and turns debug mode off. A link with ?debug=on turns it on for that page only.",
-   "replace": "Sign out empties the panel and turns debug mode off. A link with ?debug=on turns it on for that page only.</li>\n        <li><b>On this copy only: the customisations switch.</b> The switch in the bar at the top keeps one setting in this browser, mykneescore.fork.customisations, only when you turn the customisations off: the word \"off\", nothing about you. Turning them back on removes it."
+   "replace": "Sign out empties the panel and turns debug mode off. A link with ?debug=on turns it on for that page only.</li>\n        <li><b>On this copy only: the customisations switch.</b> The switch in the bar at the top keeps one setting in this browser, mykneescore.fork.customisations, only when you turn the customisations off: the word \"off\", nothing about you. Turning them back on removes it.</li>\n        <li><b>On this copy only: personas.</b> If you add personas, to keep several people's results apart under one Google account, this browser keeps their names and which one is in use (mykneescore.fork.personas and mykneescore.fork.persona), nothing else. Each persona's results, details and knee scale go to spreadsheets of their own in your own Google Drive, encrypted like the others, the results one called \"My Knee Score results\" followed by the persona's name. Taking a persona off the list leaves its spreadsheets in your Drive; to delete them, delete them there."
   }
  ],
  "bar": {

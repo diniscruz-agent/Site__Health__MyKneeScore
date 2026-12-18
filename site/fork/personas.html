@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Only in the fork diniscruz-agent/Site__Health__MyKneeScore (site/fork/: pages only the fork has; see FORK.md). -->
+<title>Personas | My Knee Score</title>
+<meta name="description" content="Try My Knee Score as several people with one Google account: each persona keeps its own results in its own spreadsheets.">
+<link rel="canonical" href="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/fork/personas.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Knee Score">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Personas | My Knee Score">
+<meta property="og:description" content="Try My Knee Score as several people with one Google account: each persona keeps its own results in its own spreadsheets.">
+<meta property="og:url" content="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/fork/personas.html">
+<meta property="og:image" content="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/assets/share/card-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Knee Score. Put a number on your knee.">
+<meta name="twitter:title" content="Personas | My Knee Score">
+<meta name="twitter:description" content="Try My Knee Score as several people with one Google account: each persona keeps its own results in its own spreadsheets.">
+<meta name="twitter:image" content="https://diniscruz-agent.github.io/Site__Health__MyKneeScore/assets/share/card-1200x630.jpg">
+<meta name="twitter:image:alt" content="My Knee Score. Put a number on your knee.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/css/family.css" rel="stylesheet">
+<link href="/css/inline/b136581985.css" rel="stylesheet">
+<link href="/css/contrast.css" rel="stylesheet">
+<link href="/css/account.css" rel="stylesheet">
+<link href="/fork/personas.css" rel="stylesheet">
+<script src="/js/sg-obs-config.js" defer></script>
+<script src="/js/sg-obs/v1.4.1/sg-obs.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="/index.html">My<span>Knee</span>Score</a>
+    <nav aria-label="Main">
+      <ul id="mainMenu">
+        <li><a href="/index.html#how">How it works</a></li>
+        <li><a href="/female-knee-score.html">Female Knee Score</a></li>
+        <li><a href="/paediatrics.html">Paediatrics</a></li>
+        <li><a href="/track-progress.html">Track progress</a></li>
+        <li><a href="/anatomy.html">Knee anatomy</a></li>
+        <li class="nav-adv"><a href="/advanced/index.html">Advanced<span class="nav-long"> scores</span></a></li>
+        <li><a class="start-link" href="/index.html#quiz">Start the test</a></li>
+      </ul>
+    </nav>
+    <a class="account" id="account" href="/my-scores.html"><svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="account-initial" id="accountInitial" hidden></span><span class="account-text" id="accountText">My area</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<script src="/js/inline/35e501d271.js"></script>
+
+<main id="top">
+
+  <section class="a-hero">
+    <div class="wrap">
+      <p class="eyebrow">Personas</p>
+      <h1>Try the site as several people</h1>
+      <p class="lede">With one Google account, keep several people's results apart: each persona has its own results in its own spreadsheets in your Google Drive. Your own persona is the original's data, unchanged.</p>
+    </div>
+  </section>
+
+  <section class="block fork-off-note">
+    <div class="wrap">
+      <p><b>Customisations are switched off on this copy,</b> so every page uses your own data, as the original does. Switch them back on in the bar above to use personas.</p>
+    </div>
+  </section>
+
+  <section class="block fork-only">
+    <div class="wrap pn-wrap">
+      <p class="pn-now">In use now: <b id="pnActive">Main (yours)</b></p>
+      <p class="pn-status" id="pnStatus" role="status"></p>
+      <ul class="pn-list" id="pnList"></ul>
+      <div class="pn-add">
+        <label for="pnName">A new persona's name</label>
+        <div class="pn-add-row"><input id="pnName" type="text" autocomplete="off" placeholder="For example: Test patient A"><button class="pn-btn" type="button" id="pnAdd">Add persona</button></div>
+      </div>
+      <ul class="note-list pn-notes">
+        <li><b>What changes:</b> every page (the test, My area, the check-in) reads and saves the persona in use. Its results go to "My Knee Score results (its name)", with its own details and knee scale, in the same Google Drive.</li>
+        <li><b>Kept in this browser only:</b> the list of personas and which one is in use. Another browser starts with your own persona.</li>
+        <li><b>Removing a persona</b> takes it off this list only. Its spreadsheets stay in your Drive until you delete them there.</li>
+        <li><b>Switching customisations off</b> in the bar always goes back to your own data.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script type="module" src="/fork/js/personas-page.mjs"></script>
+
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; 2026 mykneescore.com</p>
+    <p><a href="/index.html#quiz">Take the test</a> &middot; <a href="/my-scores.html">My area</a> &middot; <a href="#top">Back to top</a></p>
+    <p class="foot-version">Updated 17 December 2026</p>
+    <p class="foot-find">Technology by <a href="https://riskmandate.ai/" target="_blank" rel="noopener">RiskMandate</a> &middot; Sponsor: <a href="https://www.omkneehealth.com" target="_blank" rel="noopener">OmKneeHealth</a></p>
+    <p class="foot-find">Information, not medical advice. &middot; <a href="/privacy.html">Privacy</a> &middot; <span data-sg-obs-panel></span> &middot; <a href="/terms.html">Terms</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
