@@ -10,6 +10,7 @@ import { questions } from '../../js/short-knee-score.mjs';
 import { scoreOf, bandOf } from '../../js/score.mjs';
 import { LABEL, errorText, enabled, openStore, connect, resume, newestFirst, showAccount } from '../../js/mks-store.mjs';
 import { openProfile, readProfile, profileText } from '../../js/profile.mjs';
+import { activePersona } from './persona.mjs';
 
 export const SCALE_BANDS = Object.freeze([
   { id: 'discomfort', label: 'Discomfort', min: 0, max: 2 },
@@ -17,7 +18,8 @@ export const SCALE_BANDS = Object.freeze([
   { id: 'pain', label: 'Pain', min: 7, max: 10 },
 ]);
 export const SCALE_LABEL = 'My Knee Score knee scale';
-const SCALE_SHEET = 'kneescale', SCALE_TITLE = 'My Knee Score knee scale';
+// A persona's knee scale carries its name in the title, as its results do (review PS-R1).
+const SCALE_SHEET = 'kneescale', SCALE_TITLE = (() => { const p = activePersona(); return p ? `My Knee Score knee scale (${p.name})` : 'My Knee Score knee scale'; })();
 export const scaleQuestions = () => Object.freeze([
   { id: 'left', text: 'Left knee', type: 'number', optional: true, min: 0, max: 10, step: 1 },
   { id: 'right', text: 'Right knee', type: 'number', optional: true, min: 0, max: 10, step: 1 },

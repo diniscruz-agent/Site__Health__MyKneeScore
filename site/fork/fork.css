@@ -18,3 +18,5 @@ html.fork-off .fork-off-note{display:block}
 .fork-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* Long addresses in the fork's wording and pages wrap instead of scrolling sideways at 320 px (FB-R3). */
 .note-list li{overflow-wrap:anywhere}
+/* The persona in use, when it is not your own: plain to see, so no one saves to the wrong person. */
+.fork-bar a.fork-persona-other{background:#ffe3a3;color:#3b2a06;border-radius:999px;padding:0 .6rem;text-decoration:none;font-weight:600}

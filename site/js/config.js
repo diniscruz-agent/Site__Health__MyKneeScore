@@ -5,12 +5,16 @@
 // served under /Site__Health__MyKneeScore/). clientId is upstream's Web client "health-mykneescore", to which Dinis added
 // the origin https://diniscruz-agent.github.io (17 Dec 2026): the same Cloud project, so the fork reads the same Drive
 // data (drive.file and drive.appdata are tied to the project, not the address). See FORK.md.
+// Changed in the fork (18 Dec 2026): personas. storePrefix and spreadsheetTitle come from the persona in use
+// (site/fork/js/persona.mjs): the original's values for the main persona and whenever the customisations are off.
+import { personaConfig } from '../fork/js/persona.mjs';
+const forPersona = personaConfig({ storePrefix: 'mykneescore', spreadsheetTitle: 'My Knee Score results' });
 export const config = Object.freeze({
   mode: 'google',
   origin: 'https://diniscruz-agent.github.io',
   clientId: '374618197906-hn3p10b2k47hsb4d223l7hvuem9navgk.apps.googleusercontent.com',
-  storePrefix: 'mykneescore',
-  spreadsheetTitle: 'My Knee Score results',
+  storePrefix: forPersona.storePrefix,
+  spreadsheetTitle: forPersona.spreadsheetTitle,
   painTitle: 'My Knee Score (not used)',
   responseLabel: /^(Short Knee Score|My Knee Score profile)$/,
   productName: 'My Knee Score',

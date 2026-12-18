@@ -56,3 +56,31 @@ test('the customisations switch', { skip: (!chromium && 'Playwright is not insta
     assert.equal(await pg.textContent('#forkToggle'), 'Customisations: on');
   } finally { await browser.close(); }
 });
+
+test('personas: their own data while on, the main data when the switch is off, and back', { skip: (!chromium && 'Playwright is not installed here') || (!built && 'the site is not built (_site)') }, async () => {
+  const browser = await chromium.launch();
+  try {
+    const { pg } = await open(browser, '/fork/personas.html');
+    const prefix = () => pg.evaluate(async (b) => (await import(b + '/js/config.js')).config.storePrefix, base);
+    const title = () => pg.evaluate(async (b) => (await import(b + '/js/config.js?' + Math.random())).config.spreadsheetTitle, base);
+    assert.equal(await pg.textContent('#pnActive'), 'Main (yours)');
+    await pg.fill('#pnName', 'Test patient A');
+    await pg.click('#pnAdd');
+    await pg.click('button:has-text("Use Test patient A")');
+    assert.equal(await pg.textContent('#pnActive'), 'Test patient A');
+    assert.equal(await pg.textContent('#forkPersonaName'), 'Test patient A', 'the bar follows at once');
+    const id = await pg.evaluate(() => localStorage.getItem('mykneescore.fork.persona'));
+    assert.match(id, /^p[a-z0-9]{6}$/);
+    await pg.goto(host + base + '/');
+    assert.equal(await prefix(), `mykneescore-${id}`, 'on: the persona has its own app-data prefix');
+    assert.equal(await title(), 'My Knee Score results (Test patient A)');
+    assert.equal(await pg.textContent('#forkPersonaName'), 'Test patient A');
+    await Promise.all([pg.waitForEvent('load'), pg.click('#forkToggle')]);
+    assert.equal(await prefix(), 'mykneescore', 'off: the original\'s data');
+    assert.equal(await title(), 'My Knee Score results');
+    assert.equal(await pg.locator('#forkPersona').isVisible(), false, 'off: no persona in the bar');
+    await Promise.all([pg.waitForEvent('load'), pg.click('#forkToggle')]);
+    assert.equal(await prefix(), `mykneescore-${id}`, 'on again: the persona\'s data');
+    assert.equal(await pg.textContent('#forkPersonaName'), 'Test patient A');
+  } finally { await browser.close(); }
+});

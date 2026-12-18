@@ -82,6 +82,7 @@ if (fork.bar) {
     const bar = `<nav class="fork-bar" aria-label="Which copy of the site">` +
       `<span class="fork-bar-who">${esc(fork.bar.label)}</span>` +
       `<a href="${esc(onOriginal)}">${esc(fork.bar.original || 'This page on the original')}</a>` +
+      `<a class="fork-only fork-persona" id="forkPersona" href="${own('fork/personas.html')}">Persona: <span id="forkPersonaName">Main (yours)</span></a>` +
       `<a class="fork-only" href="${own('fork/check-in.html')}">Check-in</a>` +
       `<a href="${own('fork/index.html')}">What differs</a>` +
       `<a href="${own('admin/requests.html')}">Debug</a>` +
